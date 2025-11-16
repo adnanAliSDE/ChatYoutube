@@ -80,17 +80,15 @@ with st.container():
                         st.session_state.video_initialized = True
                         st.session_state.current_url = url
                         st.session_state.messages = []  # Clear previous chat
-                        st.success("✅ Video loaded successfully!")
+                        st.success(" Video loaded successfully!")
                     except Exception as e:
-                        st.error(f"❌ Error loading video: {str(e)}")
+                        st.error(f" Error loading video: {str(e)}")
             else:
-                st.warning("⚠️ Please enter a YouTube URL")
+                st.warning("Please enter a YouTube URL")
 
     with col2:
         if st.session_state.video_initialized:
-            st.info(
-                f"📹 Currently chatting with: {st.session_state.current_url[:50]}..."
-            )
+            st.info(f"Currently chatting with: {st.session_state.current_url[:50]}...")
 
 st.divider()
 
@@ -102,12 +100,12 @@ if st.session_state.video_initialized:
         for message in st.session_state.messages:
             if message["role"] == "user":
                 st.markdown(
-                    f'<div class="message-wrapper"><div class="user-message">👤 {message["content"]}</div></div>',
+                    f'<div class="message-wrapper"><div class="user-message"> {message["content"]}</div></div>',
                     unsafe_allow_html=True,
                 )
             else:
                 st.markdown(
-                    f'<div class="message-wrapper"><div class="ai-message">🤖 {message["content"]}</div></div>',
+                    f'<div class="message-wrapper"><div class="ai-message"> {message["content"]}</div></div>',
                     unsafe_allow_html=True,
                 )
 
@@ -135,7 +133,7 @@ if st.session_state.video_initialized:
         st.rerun()
 
 else:
-    st.info("👆 Please enter a YouTube URL and click 'Load Video' to start chatting!")
+    st.info(" Please enter a YouTube URL and click 'Load Video' to start chatting!")
 
 # Footer
 st.divider()
