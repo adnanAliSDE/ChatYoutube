@@ -1,0 +1,8 @@
+langchain
+langchain-huggingface
+langchain-google-genai
+langsmith
+youtube-transcript-api
+langchain-chroma
+dotenv
+streamlit
